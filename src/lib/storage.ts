@@ -69,6 +69,31 @@ export class MockAuth {
     return { user: mockUser };
   }
 
+  async signInWithEmailAndPassword(email: string, pass: string) {
+    if (email === 'jahnaviguntala1234@gmail.com' && pass === 'jaanu2006') {
+      const mockUser: MockUser = {
+        uid: 'faculty-user-1',
+        email: email,
+        displayName: 'Jahnavi Guntala',
+      };
+      this.user = mockUser;
+      localStorage.setItem('mock_auth_user', JSON.stringify(mockUser));
+      this.notify();
+      return { user: mockUser };
+    } else {
+      // Allow others to login as student
+      const mockUser: MockUser = {
+        uid: 'student-' + btoa(email).substring(0, 10).replace(/[^a-zA-Z0-9]/g, '') + Math.random().toString(36).substr(2, 5),
+        email: email,
+        displayName: email.split('@')[0],
+      };
+      this.user = mockUser;
+      localStorage.setItem('mock_auth_user', JSON.stringify(mockUser));
+      this.notify();
+      return { user: mockUser };
+    }
+  }
+
   async signOut() {
     this.user = null;
     localStorage.removeItem('mock_auth_user');

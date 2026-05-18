@@ -582,8 +582,8 @@ export default function StudentDashboard({ user, profile }: { user: any, profile
                     <input 
                       type="number" min="0" max="24" required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 font-black focus:ring-4 focus:ring-blue-100 transition-all text-slate-900"
-                      value={formData.studyHours}
-                      onChange={e => setFormData({...formData, studyHours: parseInt(e.target.value)})}
+                      value={Number.isNaN(formData.studyHours) ? '' : formData.studyHours}
+                      onChange={e => setFormData({...formData, studyHours: e.target.value === '' ? ('' as any) : parseInt(e.target.value)})}
                     />
                   </div>
                   <div>
@@ -591,8 +591,8 @@ export default function StudentDashboard({ user, profile }: { user: any, profile
                     <input 
                       type="number" min="0" max="100" required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 font-black focus:ring-4 focus:ring-blue-100 transition-all text-slate-900"
-                      value={formData.attendance}
-                      onChange={e => setFormData({...formData, attendance: parseInt(e.target.value)})}
+                      value={Number.isNaN(formData.attendance) ? '' : formData.attendance}
+                      onChange={e => setFormData({...formData, attendance: e.target.value === '' ? ('' as any) : parseInt(e.target.value)})}
                     />
                   </div>
                 </div>
@@ -602,8 +602,8 @@ export default function StudentDashboard({ user, profile }: { user: any, profile
                   <input 
                     type="number" min="0" max="100" required
                     className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 font-black focus:ring-4 focus:ring-blue-100 transition-all text-slate-900"
-                    value={formData.prevMarks}
-                    onChange={e => setFormData({...formData, prevMarks: parseInt(e.target.value)})}
+                    value={Number.isNaN(formData.prevMarks) ? '' : formData.prevMarks}
+                    onChange={e => setFormData({...formData, prevMarks: e.target.value === '' ? ('' as any) : parseInt(e.target.value)})}
                   />
                 </div>
 
@@ -613,8 +613,8 @@ export default function StudentDashboard({ user, profile }: { user: any, profile
                     <input 
                       type="number" min="0" max="100" required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 font-black focus:ring-4 focus:ring-blue-100 transition-all text-slate-900"
-                      value={formData.assignments}
-                      onChange={e => setFormData({...formData, assignments: parseInt(e.target.value)})}
+                      value={Number.isNaN(formData.assignments) ? '' : formData.assignments}
+                      onChange={e => setFormData({...formData, assignments: e.target.value === '' ? ('' as any) : parseInt(e.target.value)})}
                     />
                   </div>
                   <div>
@@ -622,8 +622,8 @@ export default function StudentDashboard({ user, profile }: { user: any, profile
                     <input 
                       type="number" min="0" max="100" required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-slate-200 font-black focus:ring-4 focus:ring-blue-100 transition-all text-slate-900"
-                      value={formData.testPerformance}
-                      onChange={e => setFormData({...formData, testPerformance: parseInt(e.target.value)})}
+                      value={Number.isNaN(formData.testPerformance) ? '' : formData.testPerformance}
+                      onChange={e => setFormData({...formData, testPerformance: e.target.value === '' ? ('' as any) : parseInt(e.target.value)})}
                     />
                   </div>
                 </div>
