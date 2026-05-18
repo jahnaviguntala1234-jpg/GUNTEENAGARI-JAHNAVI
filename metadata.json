@@ -1,0 +1,8 @@
+{
+  "name": "EduPredict Pro",
+  "description": "AI-powered Student Exam Score Predictor with advanced analytics, teacher dashboards, and personalized improvement recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
